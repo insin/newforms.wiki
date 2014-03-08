@@ -22,6 +22,8 @@
 
 **Client**
 * onChange validation - whole form or per-field
+  * Form already holds input data & validation state - just have to give it a component function which triggers forceUpdate?
+  * New argument at the form and field level that controls turning on  registering an onChange (or suitable event chosen by individual Widgets?)
 * Make FormSets API more suitable for the client side
 
 **Server**
