@@ -25,6 +25,7 @@
 * onChange validation - whole form or per-field
   * Form already holds input data & validation state - just have to give it a component function which triggers forceUpdate?
   * New argument at the form and field level that controls turning on  registering an onChange (or suitable event chosen by individual Widgets?)
+  * React component creates form, passes callback to update state, form/BoundField manages passing event handler to the input, validates when triggered, tells component when to update... does that sound too easy?
 * Make FormSets API more suitable for the client side
 
 **Server**
