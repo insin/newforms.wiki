@@ -35,3 +35,5 @@
 
 **Bonus**
 * Version for use with server-side string-based templates. Created an html branch which avoids direct references to React.DOM
+
+Can we externalise the working state of a Form, or just inject it into one form to be used over and over again? Thus is potentially part of the solution for making FormSets play nice with React and with the client in general - what if we only ever create a single form instance and reuse it tweaking a variable indicating a virtual index within the set. We just then need to keep lists of cleanedData and errors which are actually held independently of the workhorse instance.
