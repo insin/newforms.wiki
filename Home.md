@@ -1,1 +1,29 @@
-Welcome to the newforms wiki!
+### 0.5
+
+* Migrate from DOMBuilder to React
+* Generate `React.DOM` components
+* Uncontrolled components, no changes needed to cleaning/validation process
+* Build data object from the DOM using `formData()`
+
+### 0.6
+
+???
+
+### Feature Grab-Bag
+
+* Support for partial cleaning/validation
+  * One field at a time (for onChange validation)
+  * Means of registering dependent fields
+* Support for Async validation
+  * Simplest use case - is this field unique? Need to do a call and check.
+  * `isAsync` or similar per field?
+  * Use arity of clean<FieldName>(cb) and clean(cb) to determine if they need async
+  * An error to invoke validation on an `isAsync` form/field without a callback
+
+**Client**
+* onChange validation - whole form or per-field
+* Make FormSets API more suitable for the client side
+
+**Server**
+* Get usage in String template engines working again
+  * toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass is neccessary?
