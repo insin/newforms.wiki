@@ -14,6 +14,7 @@
 * Support for partial cleaning/validation
   * One field at a time (for onChange validation)
   * Means of registering dependent fields
+
 * Support for Async validation
   * Simplest use case - is this field unique? Need to do a call and check.
   * `isAsync` or similar per field?
@@ -28,4 +29,5 @@
 
 **Server**
 * Get usage in String template engines working again
-  * toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass is neccessary?
+  * toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass as neccessary?
+  * Stick with server/browser flag or move to separate builds, source never directly used?
