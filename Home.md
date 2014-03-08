@@ -32,3 +32,6 @@
 * Get usage in String template engines working again
   * toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass as neccessary?
   * Stick with server/browser flag or move to separate builds, source never directly used?
+
+**Bonus**
+* Version for use with server-side string-based templates. Created an html branch which avoids direct references to React.DOM
