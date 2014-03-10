@@ -27,6 +27,10 @@
   * New argument at the form and field level that controls turning on  registering an onChange (or suitable event chosen by individual Widgets?)
   * React component creates form, passes callback to update state, form/BoundField manages passing event handler to the input, validates when triggered, tells component when to update... does that sound too easy?
 * Make FormSets API more suitable for the client side
+  * _forms caches forms on first render
+  * Uncontrolled hidden fields don't reflect changes made to a FormSet instance in its management form on next render.
+  * Different bound/not-bound behaviour, e.g. where the number of extra forms being displayed is determined. This means you need to do different things to add/remove forms depending on boung status.
+    * Would keeping that distinction (needed on the server) and providing new API for the mutable client-side fun which handles the differences do the trick?
 
 **Server**
 * Get usage in String template engines working again
