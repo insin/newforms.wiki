@@ -1,10 +1,10 @@
 ## Development
 
-### 0.5
+### 0.5 (released)
 
 * Migrate from DOMBuilder to React
 * Generate `React.DOM` components
-* Uncontrolled components, no changes needed to cleaning/validation process
+* Manual validation, no changes needed to cleaning/validation process
 * Build data object from the DOM using `formData()`
 * Make FormSet API more suitable for the client side
 
