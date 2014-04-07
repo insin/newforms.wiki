@@ -32,6 +32,7 @@
   * Dynamic hidden/disabled fields
   * Dynamic field choices
   * These would be reacting to a change in...?
+    * initial/data
     * cleanedData
     * any additional state the user needs to pass in
       * Example: Showing/hiding form fields based on external controls/state.
