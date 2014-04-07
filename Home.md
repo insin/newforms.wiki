@@ -28,6 +28,10 @@
   * An error to invoke validation on an `isAsync` form/field without a callback
 
 **Client**
+* Controlled components
+  * Would allow users to use updateData to update the form
+  * The necessary onChange handling for this is already in place in form._handleFieldChange
+  * Controlled components were backed out in https://github.com/insin/newforms/commit/8e1b834611e1de77a39e854d19c3d4893339a703
 * Is there a common approach that could be used to tweak particular field or widget properties on the fly?
   * Dynamic hidden/disabled fields
   * Dynamic field choices
