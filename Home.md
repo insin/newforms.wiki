@@ -32,6 +32,7 @@
   * Would allow users to use updateData to update the displayed form values
   * The necessary onChange handling for this is already in place in form._handleFieldChange
   * Controlled components were backed out in https://github.com/insin/newforms/commit/8e1b834611e1de77a39e854d19c3d4893339a703
+    * Could re-add the value/defautValue flipping and allow a form to be created with controlled: true
 * Is there a common approach that could be used to tweak particular field or widget properties on the fly?
   * Dynamic hidden/disabled fields
   * Dynamic field choices
