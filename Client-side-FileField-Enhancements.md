@@ -31,12 +31,12 @@ There are already special-case flags on Widgets for FileFields - this would also
 
 _(Haven't thought this one through much yet)_
 
-The user can add `multiple` to the file input themselves:
+Users can currently add `multiple` to the file input themselves:
 
 ```javascript
 forms.FileField({
   onChange: this.handleUpload
-, widget: forms.FileInput({multiple: true}
+, widget: forms.FileInput({attrs: {multiple: 'multiple'}})
 })
 ```
 
