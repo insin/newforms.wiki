@@ -44,4 +44,4 @@ forms.FileField({
 * Should `MultipleFileField` and `MultipleImageField` be created instead?
   * Same client side validation logic, but in a loop before calling user's `onChange`
   * Server-side logic would need to handle receiving a list of files in order to preserve continued server-only usage of newforms.
-    * "Interesting" scenarios in terms of partial success? Some files valid, some invalid? Calling back with both error and result populated!
+  * "Interesting" scenarios in terms of partial success? Some files valid, some invalid? Calling back with both error and result populated!
