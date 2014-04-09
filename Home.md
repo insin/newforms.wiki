@@ -2,20 +2,26 @@
 
 ### 0.5 (released)
 
-* Migrate from DOMBuilder to React
-* Generate `React.DOM` components
-* Manual validation, no changes needed to cleaning/validation process
-* Build data object from the DOM using `formData()`
-* Make FormSet API more suitable for the client side
+* ☑ Migrate from DOMBuilder to React
+* ☑ Generate `React.DOM` components
+* ☑ Manual validation, no changes needed to cleaning/validation process
+* ☑ Build data object from the DOM using `formData()`
+* ☑ Make FormSet API more suitable for the client side
 
 ### 0.6 (in-development version)
 
-* Support for partial cleaning/validation
-* Interactive validation - whole form or per-field
-* Controlled components
-  * Allows use of setData()/updateData() to update the displayed form values
-    * Problem with this - these will trigger validation - if you want to blank out a required field, it will display with a validation error.
-    * New API for updating form.data and clearing any existing errors without triggering validation?
+* ☑ Support for partial cleaning/validation
+* ☑ Interactive validation - whole form or per-field
+* ☑ Controlled components
+* ☐ New API for updating `form.data` without triggering validation, for controlled components
+  * `set` version is equivalent to initial render with `initial`, should blow away errors
+    * should it also update `initial` and flip `isBound` back to false?
+  * `update` version should clear errors for the field data being updated
+  * more file input problems - can't change the value (in all browsers) due to security restrictions!
+    * keep a number somewhere which is used only in file input `key` attrs and increment it when an attampt is made to update a file input, to force React to recreate it?
+      * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
+* ☐ Rename `form.isBound` - it's always used as `!form.isBound`
+  * `initialRender` - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
 
 ### Feature Grab-Bag
 
