@@ -14,6 +14,8 @@
 * Interactive validation - whole form or per-field
 * Controlled components
   * Allows use of setData()/updateData() to update the displayed form values
+    * Problem with this - these will trigger validation - if you want to blank out a required field, it will display with a validation error.
+    * New API for updating form.data and clearing any existing errors without triggering validation?
 
 ### Feature Grab-Bag
 
@@ -30,6 +32,8 @@
   * An error to invoke validation on an `isAsync` form/field without a callback
 
 **Client**
+* FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
+  * Need to get a better picture of what typical file input usage is in React apps - I doubt many people will be using them in <forms>s submitted via POST, but that's the original use case this API was designed around.
 * Is there a common approach that could be used to tweak particular field or widget properties on the fly?
   * Dynamic hidden/disabled fields
   * Dynamic field choices
