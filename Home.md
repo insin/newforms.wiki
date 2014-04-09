@@ -21,7 +21,9 @@
     * keep a number somewhere which is used only in file input `key` attrs and increment it when an attampt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
 * ☐ Rename `form.isBound` - it's always used as `!form.isBound`
-  * `initialRender` - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
+  * The concept of being bound doesn't make much sense once you start
+  * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
+* ☐ Get FormSets working again in 0.6
 
 ### Feature Grab-Bag
 
