@@ -18,7 +18,7 @@
     * should it also update `initial` and flip `isBound` back to false?
   * `update` version should clear errors for the field data being updated
   * more file input problems - can't change the value (in all browsers) due to security restrictions!
-    * keep a number somewhere which is used only in file input `key` attrs and increment it when an attampt is made to update a file input, to force React to recreate it?
+    * keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
 * ☐ Rename `form.isBound` - it's always used as `!form.isBound`
   * The concept of being bound doesn't make much sense once you start
