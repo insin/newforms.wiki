@@ -25,6 +25,7 @@
 * ☐ Rename `form.isBound` - it's always used as `!form.isBound`
   * The concept of being bound doesn't make much sense once you start
   * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
+* ☐ Do we still need to set the likes of `selected` on an `<option>` to get HTML output working for tests? Have a look again.
 
 ### Feature Grab-Bag
 
