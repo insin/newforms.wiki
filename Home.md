@@ -23,7 +23,7 @@
     * keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
 * ☐ Rename `form.isBound` - it's always used as `!form.isBound`
-  * The concept of being bound doesn't make much sense once you start
+  * The concept of being bound doesn't make much sense once you start updating `form.data` on a field-by-field basis.
   * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
 * ☐ Do we still need to set the likes of `selected` on an `<option>` to get HTML output working for tests? Have a look again.
 * ☐ Add docs about creating your own React Field component to do the rendering if you need to hook into the component lifecycle (e.g. using an existing jQuery datepicker with date fields)
