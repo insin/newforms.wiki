@@ -41,6 +41,7 @@
 
 **Client**
 * FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
+  * See https://github.com/insin/newforms/wiki/Client-side-FileField-Enhancements
   * Need to get a better picture of what typical file input usage is in React apps - I doubt many people will be using them in <forms>s submitted via POST, but that's the original use case this API was designed around.
 * Is there a common approach that could be used to tweak particular field or widget properties on the fly?
   * Dynamic hidden/disabled fields
