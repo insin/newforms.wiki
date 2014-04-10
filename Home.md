@@ -13,6 +13,7 @@
 * ☑ Support for partial cleaning/validation
 * ☑ Interactive validation - whole form or per-field
 * ☑ Controlled components
+* ☑ Get FormSets working again in 0.6
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
   * `set` version is equivalent to initial render with `initial`, should blow away errors
     * should it also update `initial` and flip `isBound` back to false?
@@ -23,7 +24,6 @@
 * ☐ Rename `form.isBound` - it's always used as `!form.isBound`
   * The concept of being bound doesn't make much sense once you start
   * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
-* ☐ Get FormSets working again in 0.6
 
 ### Feature Grab-Bag
 
