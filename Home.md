@@ -11,6 +11,7 @@
 ### 0.6 (in-development version)
 
 * ☑ Support for partial cleaning/validation
+  * ☐ The user shouldn't have to pass prefixed field names to setData/updateData
 * ☑ Interactive validation - whole form or per-field
 * ☑ Controlled components
 * ☑ Get FormSets working again in 0.6
