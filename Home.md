@@ -26,6 +26,7 @@
   * The concept of being bound doesn't make much sense once you start
   * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
 * ☐ Do we still need to set the likes of `selected` on an `<option>` to get HTML output working for tests? Have a look again.
+* ☐ Add docs about creating your own React Field component to do the rendering if you need to hook into the component lifecycle (e.g. using an existing jQuery datepicker with date fields)
 
 ### Feature Grab-Bag
 
