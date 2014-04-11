@@ -13,9 +13,10 @@
 * ☑ Support for partial cleaning/validation
   * ☑ The user shouldn't have to pass prefixed field names to `setData()`/`updateData()` - add a `prefixed` option, defaulting to `false`
 * ☑ Interactive validation - whole form or per-field
-  * ☐ Allow registration of multiple event handlers.
+  * ☐ Allow registration of multiple event handlers - `'auto'` validation should also add `onBlur` validation to text fields so the user gets feedback when leaving a required field if they didn't change anything.
 * ☑ Controlled components
 * ☑ Get FormSets working again in 0.6
+  * ☐ Some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
   * ☑ Add `validate` and `clearErrors` options to `updateData()`, both defaulting to `true`
   * ☐ Add `validate` option to `setData()`
