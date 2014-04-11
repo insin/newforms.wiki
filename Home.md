@@ -62,8 +62,10 @@
 * Get usage in String template engines working again
   * toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass as neccessary?
   * Stick with server/browser flag or move to separate builds, source never directly used?
+  * Version solely for use with server-side string-based templates? Created an html branch which avoids direct references to React.DOM
 
 **Bonus**
-* Version solely for use with server-side string-based templates. Created an html branch which avoids direct references to React.DOM
+* Theoretically, it should be easy to persist form state should the user refresh or accidentally navigate away - put `form.data` in `localStorage` in the `onStateChange` callback, pass it as `initial` if present when creating initial component state, clear it after successfully using `form.cleanedData`.
+  * Investigate and document - any helpers which could be provided?
 
 Can we externalise the working state of a Form, or just inject it into one form to be used over and over again? Thus is potentially part of the solution for making FormSets play nice with React and with the client in general - what if we only ever create a single form instance and reuse it tweaking a variable indicating a virtual index within the set. We just then need to keep lists of cleanedData and errors which are actually held independently of the workhorse instance.
