@@ -11,17 +11,19 @@
 ### 0.6 (in-development version)
 
 * ☑ Support for partial cleaning/validation
-  * ☑ The user shouldn't have to pass prefixed field names to setData/updateData
+  * ☑ The user shouldn't have to pass prefixed field names to `setData()`/`updateData()` - add a `prefixed` option, defaulting to `false`
 * ☑ Interactive validation - whole form or per-field
 * ☑ Controlled components
 * ☑ Get FormSets working again in 0.6
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
-  * `set` version is equivalent to initial render with `initial`, should blow away errors
-    * should it also update `initial` and flip `isBound` back to false?
-  * `update` version should clear errors for the field data being updated
-  * more file input problems - can't change the value (in all browsers) due to security restrictions!
-    * keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
+  * ☑ Add `validate` and `clearErrors` options to `updateData()`, both defaulting to `true`
+  * ☐ Add `validate` option to `setData()`is equivalent to initial render with `initial`, should blow away errors
+    * Always blow away errors
+    * Should we also add an option for this to reset form to initial state, overwriting `initial` as well as `data` and flipping `isBound` back to false?
+  * ☐ More file input problems - can't change the value (in all browsers) due to security restrictions!
+    * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
+      * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
 * ☐ Rename `form.isBound` - it's always used as `!form.isBound`
   * The concept of being bound doesn't make much sense once you start updating `form.data` on a field-by-field basis.
   * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
