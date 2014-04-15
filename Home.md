@@ -13,7 +13,7 @@
 * ☑ Support for partial cleaning/validation
   * ☑ The user shouldn't have to pass prefixed field names to `setData()`/`updateData()` - add a `prefixed` option, defaulting to `false`
 * ☑ Interactive validation - whole form or per-field
-  * ☐ Allow registration of multiple event handlers - `'auto'` validation should also add `onBlur` validation to text fields so the user gets feedback when leaving a required field if they didn't change anything.
+  * ☑ Allow registration of multiple event handlers - `'auto'` validation should also add `onBlur` validation to text fields so the user gets feedback when leaving a required field if they didn't change anything.
 * ☑ Controlled components
 * ☑ Get FormSets working again in 0.6
   * ☐ Some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
@@ -26,7 +26,7 @@
     * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
       * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
-* ☐ Rename `form.isBound` - it's always used as `!form.isBound`
+* ☑ Rename `form.isBound` - it's always used as `!form.isBound`
   * The concept of being bound doesn't make much sense once you start updating `form.data` on a field-by-field basis.
   * `initialRender`/`initialDisplay`/`isInitial`? - it stops validation being triggered when displaying initial data, which may be empty or even invalid.
 * ☐ Add docs about creating your own React Field component to do the rendering if you need to hook into the component lifecycle (e.g. using an existing jQuery datepicker with date fields)
