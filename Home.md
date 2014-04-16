@@ -18,10 +18,8 @@
 * ☑ Get FormSets working again in 0.6
   * ☐ Some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
-  * ☑ Add `validate` and `clearErrors` options to `updateData()`, both defaulting to `true`
-  * ☐ Add `validate` option to `setData()`
-    * Always blow away errors, as `data` is replaced wholesale
-  * Should we also add an option for this to reset form to an "initial" state, overwriting `initial` as well as `data` and flipping `isBound` back to false? Can then use `changedData()` and `hasChanged()` against the updated data.
+  * ☑ Added `validate` and `clearErrors` options to `updateData()`, both defaulting to `true`
+  * ☑ Added `validate` and `asInitial` option to `setData()`
   * ☐ More file input problems - can't change the value (in all browsers) due to security restrictions!
     * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
