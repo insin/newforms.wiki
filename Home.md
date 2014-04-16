@@ -10,12 +10,12 @@
 
 ### 0.6 (in-development version)
 
-* ☑ Support for partial cleaning/validation
-  * ☑ The user shouldn't have to pass prefixed field names to `setData()`/`updateData()` - add a `prefixed` option, defaulting to `false`
+* ☑ Added Support for partial cleaning/validation
+  * ☑ Added a `prefixed` (default: `false`) option to `setData()` and `updateData(), as the user shouldn't be forced to pass prefixed field names
 * ☑ Interactive validation - whole form or per-field
   * ☑ Allow registration of multiple event handlers - `'auto'` validation should also add `onBlur` validation to text fields so the user gets feedback when leaving a required field if they didn't change anything.
-* ☑ Controlled components
-* ☑ Get FormSets working again in 0.6
+* ☑ Added a `controlled` (default: `false`) option to Forms and Fields to enable use of controlled input components
+* ☑ Get FormSets working with 0.6 features
   * ☐ Some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
   * ☑ Added `validate` (default: `true`) and `clearErrors` (default: `true`) options to `updateData()`
@@ -25,7 +25,6 @@
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
       * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
-* ☐ Add docs about creating your own React Field component to do the rendering if you need to hook into the component lifecycle (e.g. using an existing jQuery datepicker with date fields)
 
 ### Feature Grab-Bag
 
