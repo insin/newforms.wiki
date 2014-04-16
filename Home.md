@@ -25,6 +25,7 @@
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
       * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
+* ☐ New docs site focussing on what's important for use with React
 
 ### Feature Grab-Bag
 
