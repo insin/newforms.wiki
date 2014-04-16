@@ -16,8 +16,6 @@
   * ☑ Allow registration of multiple event handlers
   * ☑ `'auto'` validation adds delayed ``onChange`` an instant `onBlur` validation to text fields, so the user also gets feedback when leaving a required field if they didn't change anything.
 * ☑ Added a `controlled` (default: `false`) option to Forms and Fields to enable use of controlled input components
-* ☑ Get FormSets working with 0.6 features
-  * ☐ Add some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
   * ☑ Added `validate` (default: `true`) and `clearErrors` (default: `true`) options to `updateData()`
   * ☑ Added `validate` (default: `true`) and `asInitial` (default: `false`) options to `setData()`
@@ -25,6 +23,10 @@
     * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
       * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
       * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
+* ☐ Get FormSets working with 0.6 features
+  * ☑ Pass kwargs through to `form.setData()`
+  * ☐ Add `validate` (default: `true`) and `asInitial` (default: `false`) options to `setData()`
+  * ☐ Add some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
 * ☐ New docs site focussing on what's important for use with React
 
