@@ -10,12 +10,12 @@
 
 ### 0.6 (in-development version)
 
-* ☑ Added Support for partial cleaning/validation
-  * ☑ Added a `prefixed` (default: `false`) option to `setData()` and `updateData(), as the user shouldn't be forced to pass prefixed field names
+* ☑ Added a `controlled` (default: `false`) option to Forms and Fields to enable use of controlled input components
+  * ☑ Added a `prefixed` (default: `false`) option to `setData()` and `updateData()`, as the user shouldn't be forced to pass prefixed field names in order to programatically update controlled fields.
 * ☑ Interactive validation - whole form or per-field
   * ☑ Allow registration of multiple event handlers
   * ☑ `'auto'` validation adds delayed ``onChange`` an instant `onBlur` validation to text fields, so the user also gets feedback when leaving a required field if they didn't change anything.
-* ☑ Added a `controlled` (default: `false`) option to Forms and Fields to enable use of controlled input components
+* ☑ Added Support for partial cleaning/validation
 * ☐ New API for updating `form.data` without triggering validation, for controlled components
   * ☑ Added `validate` (default: `true`) and `clearErrors` (default: `true`) options to `updateData()`
   * ☑ Added `validate` (default: `true`) option to `setData()`
