@@ -25,7 +25,7 @@
       * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
 * ☐ Get FormSets working with 0.6 features
   * ☑ Pass kwargs through to `form.setData()`
-  * ☐ Add `validate` (default: `true`) option to `setData()`
+  * ☑ Add `validate` (default: `true`) option to `setData()`
   * ☐ Add some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
 * ☐ New docs site focussing on what's important for use with React
