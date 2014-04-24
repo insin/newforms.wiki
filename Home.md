@@ -8,7 +8,7 @@
 * ☑ Build data object from the DOM using `formData()`
 * ☑ Make FormSet API more suitable for the client side
 
-### 0.6 (in-development version)
+### 0.6 (in development)
 
 * ☑ Added a `controlled` (default: `false`) option to Forms and Fields to enable use of controlled input components
   * ☑ Added a `prefixed` (default: `false`) option to `setData()` and `updateData()`, as the user shouldn't be forced to pass prefixed field names in order to programatically update controlled fields.
@@ -16,21 +16,18 @@
   * ☑ Allow registration of multiple event handlers
   * ☑ `'auto'` validation adds delayed ``onChange`` an instant `onBlur` validation to text fields, so the user also gets feedback when leaving a required field if they didn't change anything.
 * ☑ Added Support for partial cleaning/validation
-* ☐ New API for updating `form.data` without triggering validation, for controlled components
+* ☑ New API for updating `form.data` without triggering validation, for controlled components
   * ☑ Added `validate` (default: `true`) and `clearErrors` (default: `true`) options to `updateData()`
   * ☑ Added `validate` (default: `true`) option to `setData()`
-  * ☐ More file input problems - can't change the value (in all browsers) due to security restrictions!
-    * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
-      * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
-      * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
-* ☐ Get FormSets working with 0.6 features
+* ☑ Get FormSets working with 0.6 features
   * ☑ Pass kwargs through to `form.setData()`
   * ☑ Add `validate` (default: `true`) option to `setData()`
-  * ☐ Add some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
-* ☐ New docs site focussing on what's important for use with React
+
 
 ### Feature Grab-Bag
+
+* New docs site focussing on what's important for use with React
 
 **Everywhere**
 * Disabled/hidden fields
@@ -48,6 +45,12 @@
 * FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
   * See https://github.com/insin/newforms/wiki/Client-side-FileField-Enhancements
   * Need to get a better picture of what typical file input usage is in React apps - I doubt many people will be using them in <forms>s submitted via POST, but that's the original use case this API was designed around.
+  * Resetting file inputs - can't change the value (in all browsers) due to security restrictions!
+    * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
+      * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
+      * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
+* Formsets/formset related
+  * Add some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
 * Is there a common approach that could be used to tweak particular field or widget properties on the fly?
   * Dynamic hidden/disabled fields
   * Dynamic field choices
