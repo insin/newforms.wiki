@@ -10,20 +10,19 @@
 
 ### 0.6 (in development)
 
-* ☑ Added a `controlled` (default: `false`) option to Forms and Fields to enable use of controlled input components
-  * ☑ Added a `prefixed` (default: `false`) option to `setData()` and `updateData()`, as the user shouldn't be forced to pass prefixed field names in order to programatically update controlled fields.
-* ☑ Interactive validation - whole form or per-field
+* ☑ Add support for partial cleaning/validation
+* ☑ Add a `controlled` (default: `false`) option to Forms to enable use of controlled input components
+  * ☑ Add a `prefixed` (default: `false`) option to `setData()` and `updateData()`, as the user shouldn't be forced to pass prefixed field names in order to programatically update controlled fields.
+* ☑ Add interactive onChange validation - whole form or per-field
   * ☑ Allow registration of multiple event handlers
   * ☑ `'auto'` validation adds delayed ``onChange`` an instant `onBlur` validation to text fields, so the user also gets feedback when leaving a required field if they didn't change anything.
-* ☑ Added Support for partial cleaning/validation
-* ☑ New API for updating `form.data` without triggering validation, for controlled components
-  * ☑ Added `validate` (default: `true`) and `clearErrors` (default: `true`) options to `updateData()`
-  * ☑ Added `validate` (default: `true`) option to `setData()`
+* ☑ Add API for updating `form.data` without triggering validation, for controlled components
+  * ☑ `validate` (default: `true`) and `clearErrors` (default: `true`) options to `updateData()`
+  * ☑ `validate` (default: `true`) option to `setData()`
 * ☑ Get FormSets working with 0.6 features
   * ☑ Pass kwargs through to `form.setData()`
-  * ☑ Add `validate` (default: `true`) option to `setData()`
+  * ☑ `validate` (default: `true`) option to `setData()`
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
-
 
 ### Feature Grab-Bag
 
