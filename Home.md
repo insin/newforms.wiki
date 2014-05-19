@@ -1,6 +1,6 @@
 ## Development
 
-### 0.5 (released)
+### 0.5
 
 * ☑ Migrate from DOMBuilder to React
 * ☑ Generate `React.DOM` components
@@ -8,7 +8,7 @@
 * ☑ Build data object from the DOM using `formData()`
 * ☑ Make FormSet API more suitable for the client side
 
-### 0.6 (in development)
+### 0.6 (latest release)
 
 * ☑ Add support for partial cleaning/validation
 * ☑ Add a `controlled` (default: `false`) option to Forms to enable use of controlled input components
@@ -23,6 +23,11 @@
   * ☑ Pass kwargs through to `form.setData()`
   * ☑ `validate` (default: `true`) option to `setData()`
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
+
+### 0.7 (in development)
+
+* ☑ Add a `locales` module for adding/getting locales and setting a default.
+* ☑ Change the `formats` module to use `locales`, adding a `getFormat()` function to get input/output formats by locale.
 
 ### Feature Grab-Bag
 
