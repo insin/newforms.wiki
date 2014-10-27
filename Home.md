@@ -8,7 +8,7 @@
 * ☑ Build data object from the DOM using `formData()`
 * ☑ Make FormSet API more suitable for the client side
 
-### 0.6 (latest release)
+### 0.6
 
 * ☑ Add support for partial cleaning/validation
 * ☑ Add a `controlled` (default: `false`) option to Forms to enable use of controlled input components
@@ -24,7 +24,7 @@
   * ☑ `validate` (default: `true`) option to `setData()`
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
 
-### 0.7 (in development)
+### 0.7 (latest release)
 
 * ☑ Add a `locales` module for adding/getting locales and setting a default.
 * ☑ Change the `formats` module to use `locales`, adding a `getFormat()` function to get input/output formats by locale.
