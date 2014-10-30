@@ -24,10 +24,50 @@
   * ☑ `validate` (default: `true`) option to `setData()`
 * ☑ Rename `isBound` to `isInitialRender` - more explicit about what it's actually used for.
 
-### 0.7 (latest release)
+### 0.7
 
 * ☑ Add a `locales` module for adding/getting locales and setting a default.
 * ☑ Change the `formats` module to use `locales`, adding a `getFormat()` function to get input/output formats by locale.
+
+### 0.8 (latest release)
+
+* Use React 0.12
+
+### 0.9 (development version)
+
+* ☐ Change some defaults:
+  * ☐ Use controlled components by default
+  * ☐ Turn `onChange/onBlur` validation on by default
+    * Should defaults be driven by Fields or Widgets?
+* ☐ Allow cross-form validation method to specify which fields it uses (to avoid calling it when possible)
+  * API: `clean: ['field1', 'field2', function() { ... }]`
+  * ☐ Detect this in `DeclarativeFieldsMeta` and transform to equivalent of:
+
+    ```javascript
+    var clean = function() { ... }
+    clean.fields = ['field1', 'field2']
+    ```
+
+* ☐ Async validation
+  * API (allow fields to have custom but separate sync and async validation):
+    * ☐ `clean<Field>Async: function(cb) { }`
+    * ☐ `cleanAsync: function(cb) { }`
+    * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
+      * TBD
+  * ☐ Async `onChange` (hooked up automatically by newforms)
+    * Trigger async field validation if sync validation passes
+    * Trigger sync form validation if it uses the field
+    * Trigger async form validation if it uses the field
+  * ☐ Async `onSubmit` (user's responsibility)
+    * Trigger all sync field validation
+    * Trigger sync form validation
+    * Trigger async validation for all fields which passed sync validation
+    * Trigger async validation
+    * Callback once all async validation completes
+  * ☐ New state:
+    * ☐ Pending validations
+      * ☐ These need to be cancellable/ignorable for cases where multiple async validations are running simultaneously
+      * ☐ Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
 
 ### Feature Grab-Bag
 
@@ -39,11 +79,6 @@
   * Validation/cleaning should skip over disabled/hidden fields
   * Pro: Enables future dynamic use of these, as fields are always present rather than being added or deleted in the constructor
     * Removes the need to construct a new form instance for dynamic fields in correct order.
-* Support for Async validation
-  * Simplest use case - is this field unique? Need to do a call and check.
-  * `isAsync` or similar per field?
-  * Use arity of clean<FieldName>(cb) and clean(cb) to determine if they need async
-  * An error to invoke validation on an `isAsync` form/field without a callback
 
 **Client**
 * FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
