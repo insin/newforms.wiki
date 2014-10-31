@@ -39,9 +39,9 @@
   * ☐ Use controlled components by default
   * ☐ Turn `onChange/onBlur` validation on by default
     * Should defaults be driven by Fields or Widgets?
-* ☐ Allow cross-form validation method to specify which fields it uses (to avoid calling it when possible)
+* ☑ Allow cross-form validation method to specify which fields it uses (to avoid calling it when possible)
   * API: `clean: ['field1', 'field2', function() { ... }]`
-  * ☐ Detect this in `DeclarativeFieldsMeta` and transform to equivalent of:
+  * ☑ Detect this in `DeclarativeFieldsMeta` and transform to equivalent of:
 
     ```javascript
     var clean = function() { ... }
