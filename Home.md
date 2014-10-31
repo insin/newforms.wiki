@@ -45,7 +45,7 @@
 
     ```javascript
     var clean = function() { ... }
-    clean.fields = ['field1', 'field2']
+    clean.fields = {'field1': true, 'field2': true}
     ```
 
 * ☐ Async validation
