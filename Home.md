@@ -73,6 +73,11 @@
 
 **Everywhere**
 
+Documentation
+* Split guide sections up into client/server pages
+* Retain most of the existing docs as the server pages - they're focussed on usage of `isValid()` etc. and use examples which are equivalent to POST data.
+* Extract and rewrite client docs into client pages, with a focus on interactive validation and typical use cases around it, as it's going to be the default mode of operation. No POST-like data examples!
+
 Disabled/hidden fields
 * Add Field properties for hiding a field entirely or rendering its widget as disabled.
 * Validation/cleaning should skip over disabled/hidden fields
