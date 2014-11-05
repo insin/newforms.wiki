@@ -36,7 +36,6 @@
 ### 0.9 (development version)
 
 * ☐ Change some defaults:
-  * ☐ Use controlled components by default
   * ☐ Turn `onChange/onBlur` validation on by default
     * Should defaults be driven by Fields or Widgets?
 * ☑ Allow cross-form validation method to specify which fields it uses (to avoid calling it when possible)
@@ -68,45 +67,51 @@
     * ☐ Pending validations
       * ☐ These need to be cancellable/ignorable for cases where multiple async validations are running simultaneously
       * ☐ Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
+* ☐ New Form method to indicate that `emptyPermitted` no longer applies - useful for highlighting required fields in extra forms in Formsets once the user has made a change This is only the case when the form hasn't changed - cache the result of `hasChanged()` each time it's executed and provided a new method to access it, so it doesn't need to be recalculated during a render.
 
 ### Feature Grab-Bag
 
-* New docs site focussing on what's important for use with React
-
 **Everywhere**
-* Disabled/hidden fields
-  * Add Field properties for hiding a field entirely or rendering its widget as disabled.
-  * Validation/cleaning should skip over disabled/hidden fields
-  * Pro: Enables future dynamic use of these, as fields are always present rather than being added or deleted in the constructor
-    * Removes the need to construct a new form instance for dynamic fields in correct order.
+
+Disabled/hidden fields
+* Add Field properties for hiding a field entirely or rendering its widget as disabled.
+* Validation/cleaning should skip over disabled/hidden fields
+* Pro: Enables future dynamic use of these, as fields are always present rather than being added or deleted in the constructor
+  * Removes the need to construct a new form instance for dynamic fields in correct order.
 
 **Client**
-* FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
-  * See https://github.com/insin/newforms/wiki/Client-side-FileField-Enhancements
-  * Need to get a better picture of what typical file input usage is in React apps - I doubt many people will be using them in <forms>s submitted via POST, but that's the original use case this API was designed around.
-  * Resetting file inputs - can't change the value (in all browsers) due to security restrictions!
-    * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
-      * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
-      * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
-* Formsets/formset related
-  * Add some state to indicate that `emptyPermitted` no longer applies would be useful for highlighting required fields in extra forms once the user has made a change.
-* Is there a common approach that could be used to tweak particular field or widget properties on the fly?
-  * Dynamic hidden/disabled fields
-  * Dynamic field choices
-  * These would be reacting to a change in...?
-    * initial/data
-    * cleanedData
-    * any additional state the user needs to pass in
-      * Example: Showing/hiding form fields based on external controls/state.
+
+FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
+* See https://github.com/insin/newforms/wiki/Client-side-FileField-Enhancements
+* Need to get a better picture of what typical file input usage is in React apps - I doubt many people will be using them in <forms>s submitted via POST, but that's the original use case this API was designed around.
+* Resetting file inputs - can't change the value (in all browsers) due to security restrictions!
+  * Keep a number somewhere which is used only in file input `key` attrs and increment it when an attempt is made to update a file input, to force React to recreate it?
+    * `form.fields` is effectively part of Form instance state, as it's deep-cloned from `form.baseFields` - could add an own property to `FileField` for this.
+    * After prototyping, may need to introduce (more) special case API: `Field.prototype.renderKwargs()`
+
+Is there a common approach that could be used to tweak particular field or widget properties on the fly?
+* Dynamic hidden/disabled fields
+* Dynamic field choices
+* These would be reacting to a change in...?
+  * initial/data
+  * cleanedData
+  * any additional state the user needs to pass in
+    * Example: Showing/hiding form fields based on external controls/state.
 
 **Server**
-* Get usage in String template engines working again
-  * toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass as neccessary?
-  * Stick with server/browser flag or move to separate builds, source never directly used?
-  * Version solely for use with server-side string-based templates? Created an html branch which avoids direct references to React.DOM
+
+Get usage in String template engines working again
+* toString() methods which are only included in a specific build and call Reaact.renderComponentToString, wrapping with React.createClass as neccessary?
+* Stick with server/browser flag or move to separate builds, source never directly used?
+* Version solely for use with server-side string-based templates? Created an html branch which avoids direct references to React.DOM
 
 **Bonus**
-* Theoretically, it should be easy to persist form state should the user refresh or accidentally navigate away - put `form.data` in `localStorage` in the `onStateChange` callback, pass it as `initial` if present when creating initial component state, clear it after successfully using `form.cleanedData`.
+
+Theoretically, it should be easy to persist form state should the user refresh or accidentally navigate away - put `form.data` in `localStorage` in the `onStateChange` callback, pass it as `initial` if present when creating initial component state, clear it after successfully using `form.cleanedData`.
   * Investigate and document - any helpers which could be provided?
 
-Can we externalise the working state of a Form, or just inject it into one form to be used over and over again? Thus is potentially part of the solution for making FormSets play nice with React and with the client in general - what if we only ever create a single form instance and reuse it tweaking a variable indicating a virtual index within the set. We just then need to keep lists of cleanedData and errors which are actually held independently of the workhorse instance.
+Externalise mutable form state - a form/formset should provide a reference to an object to be set in a component's state.
+  * Changes to properties within this object by the form/formset should use `React.addons.update()`.
+  * Form would need to be passed a callback which calls setState() for all data/error changes.
+  * This would allow easier creation of form-wrapping components which can skip rendering if nothing has changed.
+  * For FormSets, with this in place can we create a single form instance and reuse it, tweaking a variable indicating a virtual index within the set? We just then need to keep lists of cleanedData and errors which are actually held independently of the workhorse instance.
