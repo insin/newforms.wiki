@@ -39,16 +39,16 @@
     * Detect `onStateChange`, reassign to `onChange` and warn of deprecation in 0.9 dev version
   * ☐ Passing `onChange` now implies `validation: 'auto'
     * Check for both being passed and warn that it's not necessary in 0.9 dev version
-  * ☐ Always hook up an `onChange` handler to widgets to keep `form.data` up to date with user input, even if it's not being validated? Why not?
+  * ☐ Always hook up an `onChange` handler to widgets to keep `form.data` up to date with user input, even if it's not being validated
 * ☑ Use `form.validate()` as a means of forcing a full clean with the form's current data (always populated by onChange)
 * FormSet & FormSet-related changes
   * ☑ Add `formset.validate([form])`
   * ☑ Add `formset.addError(error)` for adding cross-form errors externally
   * ☑ Add `formset.deleteForm(index)`
-  * ☐ Add `form.notEmpty()`
-    * ☐ Cache the result of `hasChanged()` each time it's executed
+  * ☑ Add `form.notEmpty()`
+    * ☑ Cache the result of `hasChanged()` each time it's executed
     * Indicates that `emptyPermitted` no longer applies - use for highlighting required fields in extra forms in FormSets once the user has made a change.
-  * ☐ Make `addAnother()` and `deleteForm()` call back to re-render when `onChange()` is available
+  * ☑ Make `addAnother()` and `deleteForm()` call back to re-render when `onChange()` is available
 * ☑ Allow cross-form validation method to specify which fields it uses (to avoid calling it when possible)
   * API: `clean: ['field1', 'field2', function() { ... }]`
   * ☑ Detect this in `DeclarativeFieldsMeta` and transform to equivalent of:
