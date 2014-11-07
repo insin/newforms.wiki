@@ -94,6 +94,8 @@ Documentation
 
 Create a "Field" which wraps a FormSet, allowing you to manage a list of items with a Form.
 
+Integration between React components and Widgets - e.g. make a CharField use a Widget which renders a component which can mask input based on a format passed to the Field.
+
 Disabled/hidden fields
 * Add Field properties for hiding a field entirely or rendering its widget as disabled.
 * Validation/cleaning should skip over disabled/hidden fields
