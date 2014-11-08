@@ -39,7 +39,7 @@
     * ☑ Detect `onStateChange`, reassign to `onChange` and warn of deprecation in 0.9 dev version
   * ☑ Passing `onChange` now implies `validation: 'auto'
     * ☑ Check for both being passed and warn that it's not necessary in 0.9 dev version
-  * ☐ Always hook up an `onChange` handler to widgets to keep `form.data` up to date with user input, even if it's not being validated
+  * ☑ Always hook up an `onChange` handler to widgets to keep `form.data` up to date with user input, even if it's not being validated
 * ☑ Use `form.validate()` as a means of forcing a full clean with the form's current data (always populated by onChange)
 * FormSet & FormSet-related changes
   * ☑ Add `formset.validate([form])`
