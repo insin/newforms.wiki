@@ -80,8 +80,7 @@
       * ☐ Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
 
 ### 0.10 (next version)
-* ☐ Remove `onStateChange` check
-* ☐ Remove `onChange` and `validation: 'auto'` check
+* ☐ Remove `onStateChange`
 
 ### Feature Grab-Bag
 
