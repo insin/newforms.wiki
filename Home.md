@@ -86,6 +86,13 @@
 
 **Everywhere**
 
+Improve default rendering
+* Make `asDiv()` the default and make the existing CSS class configuration more prominent in the docs.
+* Errors appearing above the fields and pushing them down in asTable() is horrible default UX!
+
+Create a React component for default rendering?
+* Having each Form and Field render via component could also offer better default performance out of the box.
+
 Come up with a better/more intuitive name for `BoundField` - its name was never day-to-day API in Django due to Python having an iteration protocol and `.` vs `[]`.
 
 Documentation
