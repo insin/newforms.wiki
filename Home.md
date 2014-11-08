@@ -86,7 +86,7 @@
 
 **Everywhere**
 
-Come up with a better/more intuitive name for `BoundField`,
+Come up with a better/more intuitive name for `BoundField` - its name was never day-to-day API in Django due to Python having an iteration protocol and `.` vs `[]`.
 
 Documentation
 * Split guide sections up into client/server pages
