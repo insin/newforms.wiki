@@ -86,6 +86,8 @@
 
 **Everywhere**
 
+Come up with a better/more intuitive name for `BoundField`,
+
 Documentation
 * Split guide sections up into client/server pages
 * Retain most of the existing docs as the server pages - they're focussed on usage of `isValid()` etc. and use examples which are equivalent to POST data.
