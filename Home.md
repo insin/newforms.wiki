@@ -29,11 +29,11 @@
 * ☑ Add a `locales` module for adding/getting locales and setting a default.
 * ☑ Change the `formats` module to use `locales`, adding a `getFormat()` function to get input/output formats by locale.
 
-### 0.8 (latest release)
+### 0.8
 
 * Use React 0.12
 
-### 0.9 (development version)
+### 0.9 (latest release)
 * Changes to onChange & active validation
   * ☑ Rename `onStateChange` to `onChange`
     * ☑ Detect `onStateChange`, reassign to `onChange` and warn of deprecation in 0.9 dev version
@@ -58,6 +58,8 @@
     clean.fields = {'field1': true, 'field2': true}
     ```
 
+### 0.10 (development version)
+* ☐ Remove `onStateChange`
 * ☐ Async validation
   * API (allow fields to have custom but separate sync and async validation):
     * ☐ `clean<Field>Async: function(cb) { }`
@@ -78,9 +80,6 @@
     * ☐ Pending validations
       * ☐ These need to be cancellable/ignorable for cases where multiple async validations are running simultaneously
       * ☐ Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
-
-### 0.10 (next version)
-* ☐ Remove `onStateChange`
 
 ### Feature Grab-Bag
 
