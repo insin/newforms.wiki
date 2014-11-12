@@ -59,7 +59,7 @@
     ```
 
 ### 0.10 (development version)
-* ☐ Remove `onStateChange`
+* ☑ Remove `onStateChange`
 * ☐ Async validation
   * API (allow fields to have custom but separate sync and async validation):
     * ☐ `clean<Field>Async: function(cb) { }`
