@@ -1,5 +1,3 @@
-## Development Archive
-
 ### 0.5
 
 * ☑ Migrate from DOMBuilder to React
