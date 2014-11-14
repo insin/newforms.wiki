@@ -34,9 +34,10 @@
     * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * TBD
   * ☐ Async `onChange` (hooked up automatically by newforms)
-    * Trigger async field validation if sync validation passes
+    * Trigger async field validation if sync validation passes **and the event which triggered revalidation was an onChange**
     * Trigger sync form validation if it uses the field
     * Trigger async form validation if it uses the field
+    * Callback from async validation should trigger the component's ``onChange`` callback
   * ☐ Async `onSubmit` (user's responsibility)
     * Trigger all sync field validation
     * Trigger sync form validation
