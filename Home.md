@@ -47,7 +47,9 @@
   * ☐ New state:
     * ☐ Pending validations
       * ☐ These need to be cancellable/ignorable for cases where multiple async validations are running simultaneously
-      * ☐ Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
+      * Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
+        * ☐ Add a method to BoundField to retrieve this status
+        * ☐ Use this to implement notification of pending async validation in default rendering methods.
 
 ### Feature Grab-Bag
 
