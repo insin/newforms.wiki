@@ -27,6 +27,7 @@
 
 ### 0.10 (development version)
 * ☑ Remove `onStateChange`
+* ☑ Fix for using `this.addError()` in `clean()` - now checks for duplicates.
 * How can we avoid clearing async validation messages unnecessarily?
   * ☐ Text fields are the only ones which get default `onBlur` validation, so we can cheat here - peek at the field's `required` flag and only trigger validation `onBlur` if the field is required and its value is `''`
     * ☐ .. but force any pending `onChange` validation to fire `onBlur`?
@@ -84,8 +85,6 @@ Disabled/hidden fields
   * Removes the need to construct a new form instance for dynamic fields in correct order.
 
 **Client**
-
-Fix for using `this.addError()` in `clean()` - keeps adding over and over again.
 
 Break everything up into individual modules
 * Distribute npm version as flattened modules - people who want to save on dependency file size can directly import only what they need.
