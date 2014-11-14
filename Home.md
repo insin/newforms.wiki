@@ -27,10 +27,13 @@
 
 ### 0.10 (development version)
 * ☑ Remove `onStateChange`
+* How can we avoid clearing async validation messages unnecessarily?
+  * ☐ Text fields are the only ones which get default `onBlur` validation, so we can cheat here - peek at the field's `required` flag and only trigger validation `onBlur` if the field is required and its value is `''`
+    * ☐ .. but force any pending `onChange` validation to fire `onBlur`?
 * ☐ Async validation
   * API (allow fields to have custom but separate sync and async validation):
-    * ☐ `clean<Field>Async: function(cb) { }`
-    * ☐ `cleanAsync: function(cb) { }`
+    * ☐ `clean<Field>: function([cb]) { }` - use existing method, callback optional
+    * ☐ `cleanAsync: function(cb) { }` - add new method so people can have different sets of fields triggering sync & async validation onChange
     * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * TBD
   * ☐ Async `onChange` (hooked up automatically by newforms)
@@ -38,7 +41,7 @@
     * Trigger sync form validation if it uses the field
     * Trigger async form validation if it uses the field
     * Callback from async validation should trigger the component's ``onChange`` callback
-  * ☐ Async `onSubmit` (user's responsibility)
+  * ☐ Async `onSubmit` (user's responsibility to hook up)
     * Trigger all sync field validation
     * Trigger sync form validation
     * Trigger async validation for all fields which passed sync validation
