@@ -33,17 +33,14 @@
 * Special cases for ``onBlur``:
   * ☑ Trigger any pending validation.
   * ☑  Always validate if the field is required and empty.
-* ☐ Async validation
+* Async validation
   * API (allow fields to have custom but separate sync and async validation):
-    * ☐ `clean<Field>: function([cb]) { }` - use existing method, callback optional
+    * ☑ `clean<Field>: function([cb]) { }` - use existing method, callback optional
     * ☐ `cleanAsync: function(cb) { }` - add new method so people can have different sets of fields triggering sync & async validation onChange
     * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * TBD
-  * ☐ Async `onChange` (hooked up automatically by newforms)
-    * Trigger async field validation if sync validation passes **and the event which triggered revalidation was an onChange**
-    * Trigger sync form validation if it uses the field
-    * Trigger async form validation if it uses the field
-    * Callback from async validation should trigger the component's ``onChange`` callback
+  * ☑ Async `onChange` (hooked up automatically by newforms)
+    * Custom field validation functions now get a callback if they have an arity of 1
   * ☐ Async `onSubmit` (user's responsibility to hook up)
     * Trigger all sync field validation
     * Trigger sync form validation
