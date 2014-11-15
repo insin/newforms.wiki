@@ -29,8 +29,10 @@
 * ☑ Remove `onStateChange`
 * ☑ Fix for using `this.addError()` in `clean()` - now checks for duplicates.
 * How can we avoid clearing async validation messages unnecessarily?
-  * ☐ Text fields are the only ones which get default `onBlur` validation, so we can cheat here - peek at the field's `required` flag and only trigger validation `onBlur` if the field is required and its value is `''`
-    * ☐ .. but force any pending `onChange` validation to fire `onBlur`?
+  * ☑ Only validate if data has changed since the last validation was triggered.
+* Special cases for ``onBlur``:
+  * ☑ Trigger any pending validation.
+  * ☑  Always validate if the field is required and empty.
 * ☐ Async validation
   * API (allow fields to have custom but separate sync and async validation):
     * ☐ `clean<Field>: function([cb]) { }` - use existing method, callback optional
