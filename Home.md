@@ -43,14 +43,13 @@
     * Custom field validation functions now get a callback if they have an arity of 1
   * Async `onSubmit` (user's responsibility to hook up)
     * ☐ Callback once all async validation completes
-  * New state:
-    * ☑ Pending validations
-      * ☑ These need to be cancellable for cases where multiple async validations are running simultaneously
-      * Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
-        * ☑ Add a method to BoundField to retrieve this status per-field
-          * ☑ Use this to implement display of pending async field validation in default rendering methods.
-          * ☐ Add `pendingCssClass` and generate it from BoundField
-        * ☐ Implement display of pending cross-field/whole-form validation in default rendering methods.
+  * ☑ New form state for pending validations
+    * ☑ These need to be cancellable for cases where multiple async validations are running simultaneously and some of their results need to be ignored
+    * Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
+      * ☑ Add a method to BoundField to retrieve this status per-field
+        * ☑ Use this to implement display of pending async field validation in default rendering methods.
+        * ☐ Add `pendingCssClass` and generate it from BoundField
+      * ☐ Implement display of pending cross-field/whole-form validation in default rendering methods.
 
 ### Feature Grab-Bag
 
