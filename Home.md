@@ -36,17 +36,13 @@
 * Async validation
   * API (allow fields to have custom but separate sync and async validation):
     * ☑ `clean<Field>: function([cb]) { }` - use existing method, callback optional
-    * ☐ `cleanAsync: function(cb) { }` - add new method so people can have different sets of fields triggering sync & async validation onChange
+    * ☑ `clean: function(cb) { }` - use existing method, callback optional
     * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * TBD
   * ☑ Async `onChange` (hooked up automatically by newforms)
     * Custom field validation functions now get a callback if they have an arity of 1
-  * ☐ Async `onSubmit` (user's responsibility to hook up)
-    * Trigger all sync field validation
-    * Trigger sync form validation
-    * Trigger async validation for all fields which passed sync validation
-    * Trigger async validation
-    * Callback once all async validation completes
+  * Async `onSubmit` (user's responsibility to hook up)
+    * ☐ Callback once all async validation completes
   * New state:
     * ☑ Pending validations
       * ☑ These need to be cancellable/ignorable for cases where multiple async validations are running simultaneously
