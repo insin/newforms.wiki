@@ -33,6 +33,7 @@
 * Special cases for ``onBlur``:
   * ☑ Trigger any pending validation.
   * ☑  Always validate if the field is required and empty.
+* ☑ New conditional CSS class Form properties: `optionalCssClass` & `pendingCssClass`
 * Async validation
   * API (allow fields to have custom but separate sync and async validation):
     * ☑ `clean<Field>: function([cb]) { }` - use existing method, callback optional
