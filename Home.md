@@ -64,6 +64,9 @@ Improve default rendering
 * Make `asDiv()` the default and make the existing CSS class configuration more prominent in the docs.
 * Errors appearing above the fields and pushing them down in asTable() is horrible default UX!
 
+Integration between React components and Widgets - e.g. make a CharField use a Widget which renders a component which can mask input based on a format passed to the Field.
+* Add a BoundField method which returns the attributes it would have passed to the widget for use with JSX spread operator
+
 Create a React component for default rendering?
 * Having each Form and Field render via component could also offer better default performance out of the box.
 
@@ -75,9 +78,6 @@ Documentation
 * Extract and rewrite client docs into client pages, with a focus on interactive validation and typical use cases around it, as it's going to be the default mode of operation. No POST-like data examples!
 
 Create a "Field" which wraps a FormSet, allowing you to manage a list of items with a Form.
-
-Integration between React components and Widgets - e.g. make a CharField use a Widget which renders a component which can mask input based on a format passed to the Field.
-* Add a BoundField method which returns the attributes it would have passed to the widget for use with JSX spread operator
 
 Disabled/hidden fields
 * Add Field properties for hiding a field entirely or rendering its widget as disabled.
