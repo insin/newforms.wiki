@@ -51,7 +51,10 @@
       * ☑ Add a method to BoundField to retrieve this status per-field
         * ☑ Use this to implement display of pending async field validation in default rendering methods.
         * ☐ Add `pendingCssClass` and generate it from BoundField
-      * ☐ Implement display of pending cross-field/whole-form validation in default rendering methods.
+      * ☐ Add a method to BaseForm to retrieve pending status for all fields
+        * ☐ A Form should never be `isComplete()` or `isValid()` if still pending async validation
+      * ☐ Add a method to BaseForm to retrieve this status for cross-field validation
+        * ☐ Implement display of pending cross-field/whole-form validation in default rendering methods.
 
 ### Feature Grab-Bag
 
