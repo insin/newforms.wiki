@@ -36,8 +36,9 @@
 * ☑ New conditional CSS class Form properties: `optionalCssClass` & `pendingCssClass`
 * Async validation
   * API (allow fields to have custom but separate sync and async validation):
-    * ☑ `clean<Field>: function([cb]) { }` - use existing method, callback optional
-    * ☑ `clean: function(cb) { }` - use existing method, callback optional
+    * ☑ `form.clean<Field>: function([cb]) { }` - use existing method, callback optional
+    * ☑ `form.clean: function(cb) { }` - use existing method, callback optional
+    * ☐ `formset.clean: function(cb) { }` - use existing method, callback optional
     * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * TBD
   * ☑ Async `onChange` (hooked up automatically by newforms)
