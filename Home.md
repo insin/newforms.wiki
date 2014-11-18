@@ -39,8 +39,8 @@
     * ☑ `form.clean<Field>: function([cb]) { }` - use existing method, callback optional
     * ☑ `form.clean: function(cb) { }` - use existing method, callback optional
     * ☐ `formset.clean: function(cb) { }` - use existing method, callback optional
-    * ☐ Async version of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
-      * TBD
+    * Async versions of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
+      * ☐ `form.validate(cb)`
   * ☑ Async `onChange` (hooked up automatically by newforms)
     * Custom field validation functions now get a callback if they have an arity of 1
   * Async `onSubmit` (user's responsibility to hook up)
