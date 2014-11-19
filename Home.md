@@ -89,6 +89,9 @@ Disabled/hidden fields
 
 **Client**
 
+Does `form.addError()` *need* to remove the corresponding field from `cleanedData`?
+* When used in `clean()` to mark a particular field as invalid, the field's cleanedData must have been valid up to that point. It forces the user to go back to the field. Scenario: password and confirm. When they don't match use `clean()` to show the error message on confirm. Now if the user edits password to match confirm, validation won't work, as there's no `cleanedData` for confirm.
+
 Break everything up into individual modules
 * Distribute npm version as flattened modules - people who want to save on dependency file size can directly import only what they need.
 
