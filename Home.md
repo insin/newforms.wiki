@@ -85,6 +85,7 @@ Disabled/hidden fields
 * Validation/cleaning should skip over disabled/hidden fields
 * Pro: Enables future dynamic use of these, as fields are always present rather than being added or deleted in the constructor
   * Removes the need to construct a new form instance for dynamic fields in correct order.
+  * See https://github.com/insin/newforms-examples/blob/master/contact-form/app.jsx#L179-L183 for an example of where this is needed
 
 **Client**
 
