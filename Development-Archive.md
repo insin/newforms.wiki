@@ -1,4 +1,4 @@
-### 0.9 (latest release)
+### 0.9
 
 * Changes to onChange & active validation
   * ☑ Rename `onStateChange` to `onChange`
