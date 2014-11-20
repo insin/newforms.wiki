@@ -1,31 +1,7 @@
 ## Development
 
-### 0.9 (latest release)
-* Changes to onChange & active validation
-  * ☑ Rename `onStateChange` to `onChange`
-    * ☑ Detect `onStateChange`, reassign to `onChange` and warn of deprecation in 0.9 dev version
-  * ☑ Passing `onChange` now implies `validation: 'auto'
-    * ☑ Check for both being passed and warn that it's not necessary in 0.9 dev version
-  * ☑ Always hook up an `onChange` handler to widgets to keep `form.data` up to date with user input, even if it's not being validated
-* ☑ Use `form.validate()` as a means of forcing a full clean with the form's current data (always populated by onChange)
-* FormSet & FormSet-related changes
-  * ☑ Add `formset.validate([form])`
-  * ☑ Add `formset.addError(error)` for adding cross-form errors externally
-  * ☑ Add `formset.deleteForm(index)`
-  * ☑ Add `form.notEmpty()`
-    * ☑ Cache the result of `hasChanged()` each time it's executed
-    * Indicates that `emptyPermitted` no longer applies - use for highlighting required fields in extra forms in FormSets once the user has made a change.
-  * ☑ Make `addAnother()` and `deleteForm()` call back to re-render when `onChange()` is available
-* ☑ Allow cross-form validation method to specify which fields it uses (to avoid calling it when possible)
-  * API: `clean: ['field1', 'field2', function() { ... }]`
-  * ☑ Detect this in `DeclarativeFieldsMeta` and transform to equivalent of:
+### 0.10
 
-    ```javascript
-    var clean = function() { ... }
-    clean.fields = {'field1': true, 'field2': true}
-    ```
-
-### 0.10 (development version)
 * ☑ Remove `onStateChange`
 * ☑ Fix for using `this.addError()` in `clean()` - now checks for duplicates.
 * How can we avoid clearing async validation messages unnecessarily?
@@ -59,6 +35,13 @@
 
 ### Feature Grab-Bag
 
+**Infrastructure**
+
+Migrate off qqunit for cross-environment testing.
+
+Break everything up into individual modules and publish to npm as flattened modules
+* People who want to save on dependency file size can directly import only what they need.
+
 **Everywhere**
 
 Improve default rendering
@@ -91,9 +74,6 @@ Disabled/hidden fields
 
 Does `form.addError()` *need* to remove the corresponding field from `cleanedData`?
 * When used in `clean()` to mark a particular field as invalid, the field's cleanedData must have been valid up to that point. It forces the user to go back to the field. Scenario: password and confirm. When they don't match use `clean()` to show the error message on confirm. Now if the user edits password to match confirm, validation won't work, as there's no `cleanedData` for confirm.
-
-Break everything up into individual modules
-* Distribute npm version as flattened modules - people who want to save on dependency file size can directly import only what they need.
 
 FileFields need an overhaul on the client side - there are a growing number of Widget.prototype flags which could _potentially_ be used by custom Widgets, but in the core library are only there for special handling of FileFields.
 * See https://github.com/insin/newforms/wiki/Client-side-FileField-Enhancements
