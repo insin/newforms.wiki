@@ -38,7 +38,7 @@
   * API (allow fields to have custom but separate sync and async validation):
     * ☑ `form.clean<Field>: function([cb]) { }` - use existing method, callback optional
     * ☑ `form.clean: function(cb) { }` - use existing method, callback optional
-    * ☐ `formset.clean: function(cb) { }` - use existing method, callback optional
+    * ☑ `formset.clean: function(cb) { }` - use existing method, callback optional
     * Async versions of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * ☑ `form.validate(cb)`
       * Others TBD
