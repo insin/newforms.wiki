@@ -72,6 +72,13 @@ Disabled/hidden fields
 
 **Client**
 
+Add more special case events for text inputs
+* `onFocus` should be able to clear code=required errors
+
+Add the ability to specify success messages for fields.
+* Should message types be consolidated?
+* Should help text be treated as another message type along with error and success?
+
 Does `form.addError()` *need* to remove the corresponding field from `cleanedData`?
 * When used in `clean()` to mark a particular field as invalid, the field's cleanedData must have been valid up to that point. It forces the user to go back to the field. Scenario: password and confirm. When they don't match use `clean()` to show the error message on confirm. Now if the user edits password to match confirm, validation won't work, as there's no `cleanedData` for confirm.
 
