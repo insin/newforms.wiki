@@ -17,7 +17,7 @@
     * ☑ `formset.clean: function(cb) { }` - use existing method, callback optional
     * Async versions of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
       * ☑ `form.validate(cb)`
-      * Others TBD
+      * ☐ `isValid()`/`errors()` will trigger a full clean on a fresh form instance
   * ☑ Async `onChange` (hooked up automatically by newforms)
     * Custom field validation functions now get a callback if they have an arity of 1
   * Async `onSubmit` (user's responsibility to hook up)
