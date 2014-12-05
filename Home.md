@@ -32,6 +32,7 @@
         * ☑ A Form should never be `isComplete()` if still pending async validation
       * ☑ Add a method to BaseForm to retrieve this status for cross-field validation
         * ☑ Implement display of pending cross-field/whole-form validation in default rendering methods.
+☑ Create React components for default rendering
 
 ### Feature Grab-Bag
 
@@ -44,15 +45,11 @@ Break everything up into individual modules and publish to npm as flattened modu
 
 **Everywhere**
 
-Improve default rendering
-* Make `asDiv()` the default and make the existing CSS class configuration more prominent in the docs.
-* Errors appearing above the fields and pushing them down in asTable() is horrible default UX!
+Deprecate `asDiv()`, `asTable()` and `asUl()`
+* Have `render()` take arguments to be used as props for the default React component
 
 Integration between React components and Widgets - e.g. make a CharField use a Widget which renders a component which can mask input based on a format passed to the Field.
 * Add a BoundField method which returns the attributes it would have passed to the widget for use with JSX spread operator
-
-Create a React component for default rendering?
-* Having each Form and Field render via component could also offer better default performance out of the box.
 
 Come up with a better/more intuitive name for `BoundField` - its name was never day-to-day API in Django due to Python having an iteration protocol and `.` vs `[]`.
 
