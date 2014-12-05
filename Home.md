@@ -32,7 +32,7 @@
         * ☑ A Form should never be `isComplete()` if still pending async validation
       * ☑ Add a method to BaseForm to retrieve this status for cross-field validation
         * ☑ Implement display of pending cross-field/whole-form validation in default rendering methods.
-☑ Create React components for default rendering
+* ☑ Create React components for default rendering
 
 ### Feature Grab-Bag
 
