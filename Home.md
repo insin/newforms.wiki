@@ -33,6 +33,8 @@
       * ☑ Add a method to BaseForm to retrieve this status for cross-field validation
         * ☑ Implement display of pending cross-field/whole-form validation in default rendering methods.
 * ☑ Create React components for default rendering
+  * ☐ Deprecate `asDiv`/`asTable`/`asUl`
+    * Should `render()` be deprecated, or kept and have it pass an options object to `<RenderForm/>`?
 
 ### Feature Grab-Bag
 
