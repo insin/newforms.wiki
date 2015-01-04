@@ -1,40 +1,8 @@
 ## Development
 
-### 0.10
+### 0.11
 
-* ☑ Remove `onStateChange`
-* ☑ Fix for using `this.addError()` in `clean()` - now checks for duplicates.
-* How can we avoid clearing async validation messages unnecessarily?
-  * ☑ Only validate if data has changed since the last validation was triggered.
-* Special cases for ``onBlur``:
-  * ☑ Trigger any pending validation.
-  * ☑  Always validate if the field is required and empty.
-* ☑ New conditional CSS class Form properties: `optionalCssClass` & `pendingCssClass`
-* Async validation
-  * API (allow fields to have custom but separate sync and async validation):
-    * ☑ `form.clean<Field>: function([cb]) { }` - use existing method, callback optional
-    * ☑ `form.clean: function(cb) { }` - use existing method, callback optional
-    * ☑ `formset.clean: function(cb) { }` - use existing method, callback optional
-    * Async versions of any top-level API which triggers the equivalent of full-form/`onSubmit` validation.
-      * ☑ `form.validate(cb)`
-      * ☐ `isValid()`/`errors()` will trigger a full clean on a fresh form instance
-  * ☑ Async `onChange` (hooked up automatically by newforms)
-    * Custom field validation functions now get a callback if they have an arity of 1
-  * Async `onSubmit` (user's responsibility to hook up)
-    * ☑ Callback once all async validation completes
-  * ☑ New form state for pending validations
-    * ☑ These need to be cancellable for cases where multiple async validations are running simultaneously and some of their results need to be ignored
-    * Can be used to display "working" status to the user and to delay final callback for full-form validation until al async validations are complete.
-      * ☑ Add a method to BoundField to retrieve this status per-field
-        * ☑ Use this to implement display of pending async field validation in default rendering methods.
-        * ☑ Add `pendingCssClass` and generate it from BoundField
-      * ☑ Add a method to BaseForm to retrieve pending status for all fields
-        * ☑ A Form should never be `isComplete()` if still pending async validation
-      * ☑ Add a method to BaseForm to retrieve this status for cross-field validation
-        * ☑ Implement display of pending cross-field/whole-form validation in default rendering methods.
-* ☑ Create React components for default rendering
-  * ☐ Deprecate `asDiv`/`asTable`/`asUl`
-    * Should `render()` be deprecated, or kept and have it pass an options object to `<RenderForm/>`?
+TBD
 
 ### Feature Grab-Bag
 
