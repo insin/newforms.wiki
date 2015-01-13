@@ -2,31 +2,22 @@
 
 ### 0.11
 
-TBD
+* Remove `asDiv()`, `asTable()` and `asUl()`.
+  * A lot of test code needs to change, might also be the right time to migrate off qqunit for cross-environment testing.
 
 ### Feature Grab-Bag
 
 **Infrastructure**
-
-Migrate off qqunit for cross-environment testing.
 
 Break everything up into individual modules and publish to npm as flattened modules
 * People who want to save on dependency file size can directly import only what they need.
 
 **Everywhere**
 
-Deprecate `asDiv()`, `asTable()` and `asUl()`
-* Have `render()` take arguments to be used as props for the default React component
-
 Integration between React components and Widgets - e.g. make a CharField use a Widget which renders a component which can mask input based on a format passed to the Field.
 * Add a BoundField method which returns the attributes it would have passed to the widget for use with JSX spread operator
 
 Come up with a better/more intuitive name for `BoundField` - its name was never day-to-day API in Django due to Python having an iteration protocol and `.` vs `[]`.
-
-Documentation
-* Split guide sections up into client/server pages
-* Retain most of the existing docs as the server pages - they're focussed on usage of `isValid()` etc. and use examples which are equivalent to POST data.
-* Extract and rewrite client docs into client pages, with a focus on interactive validation and typical use cases around it, as it's going to be the default mode of operation. No POST-like data examples!
 
 Create a "Field" which wraps a FormSet, allowing you to manage a list of items with a Form.
 
