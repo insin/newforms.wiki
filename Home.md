@@ -4,6 +4,8 @@
 
 * Remove `asDiv()`, `asTable()` and `asUl()`.
   * A lot of test code needs to change, might also be the right time to migrate off qqunit for cross-environment testing.
+* Deprecate `formsetFactory()`
+  * Rename `BaseFormSet` to `FormSet`, or add a `FormSet` constructor which can just be `.extend()`ed.
 
 ### Feature Grab-Bag
 
