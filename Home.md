@@ -9,7 +9,7 @@
 * Modularise - break everything into individual modules and publish to npm as flattened modules.
   * Default `require('newforms')` should still give you the same grab-bag for back-compat.
   * Add some other collections, such as `require('newforms/forms')`, `require('newforms/fields')`, `require('newforms/widgets')`
-  * People who want to save on dependency file size when bundling can directly import only what they need.
+  * People who want to save on dependency file size when bundling can directly import only what they need - in particular, you should never need to bundle FormSets if you're not using them.
 * Revisit when error messages get cleared - playing with some of the custom validation on the [newforms-bootstrap grid example](http://insin.github.io/newforms-bootstrap/grid.html), cross-field, async and both validation is a mess of things appearing and disappering.
   * This behaviour was implemented before prevention of duplicate validation errors was in place - might have been a contributing factor.
 
