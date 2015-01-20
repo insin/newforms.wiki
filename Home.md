@@ -4,8 +4,8 @@
 
 * Remove `asDiv()`, `asTable()` and `asUl()`.
   * A lot of test code needs to change, might also be the right time to migrate off qqunit for cross-environment testing.
-* Deprecate `formsetFactory()`
-  * Rename `BaseFormSet` to `FormSet`, or add a `FormSet` constructor which can just be `.extend()`ed.
+* ☑ Deprecate `formsetFactory()`
+  * ☑ Rename `BaseFormSet` to `FormSet`, or add a `FormSet` constructor which can just be `.extend()`ed.
 * Modularise - break everything into individual modules and publish to npm as flattened modules.
   * Default `require('newforms')` should still give you the same grab-bag for back-compat.
   * Add some other collections, such as `require('newforms/forms')`, `require('newforms/fields')`, `require('newforms/widgets')`
