@@ -4,7 +4,8 @@
 
 * ☑ Remove `render()`, `asDiv()`, `asTable()` and `asUl()`.
 * ☑ Deprecate `formsetFactory()`
-  * ☑ Rename `BaseFormSet` to `FormSet`, or add a `FormSet` constructor which can just be `.extend()`ed.
+  * ☑ Rename `BaseFormSet` to `FormSet`
+  * ☑ `FormSet` constructor can be used directly or `.extend()`ed to set defaults which used to be passed to `formsetFactory()`.
 * ☑ Modularise - break everything into individual modules
   * ☑ Default `require('newforms')` will still give you a grab-bag of everything
   * ☐ Publish to npm as flattened modules.
