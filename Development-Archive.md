@@ -1,3 +1,5 @@
+### [0.11](https://github.com/insin/newforms/issues/64)
+
 ### 0.10
 
 * ☑ Remove `onStateChange`
